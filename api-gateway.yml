@@ -1,0 +1,5 @@
+# API Gateway: the single entry point for the frontend and every client.
+# Port 8090, because 8080 is often taken by other programs.
+
+server:
+  port: 8090

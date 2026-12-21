@@ -1,0 +1,10 @@
+# Eureka server: the service registry. Every other service registers here by name.
+
+server:
+  port: 8761
+
+eureka:
+  client:
+    # This is the registry itself: it doesn't register with, or fetch from, another Eureka server
+    register-with-eureka: false
+    fetch-registry: false

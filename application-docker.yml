@@ -1,0 +1,6 @@
+# Profile "docker": services run in Docker Compose and reach each other by container name.
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/

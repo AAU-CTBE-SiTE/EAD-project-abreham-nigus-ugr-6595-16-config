@@ -1,0 +1,16 @@
+# Shared by every service, in every profile.
+# Never put passwords or keys here: use placeholders like ${DB_PASSWORD}, filled from the .env file.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+eureka:
+  instance:
+    prefer-ip-address: true
