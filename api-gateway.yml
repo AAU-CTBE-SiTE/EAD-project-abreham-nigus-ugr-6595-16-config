@@ -3,3 +3,15 @@
 
 server:
   port: 8090
+
+# Routes: "lb://<name>" = look the service up in Eureka and send the request to one of its instances
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-user-service
+              uri: lb://auth-user-service
+              predicates:
+                - Path=/api/auth/**, /api/users/**

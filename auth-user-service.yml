@@ -1,0 +1,29 @@
+# auth-user-service: users, roles and JWT login.
+# Secrets are placeholders, filled from environment variables (.env); never put real values here.
+
+server:
+  port: 8081
+
+spring:
+  datasource:
+    username: ${AUTH_DB_USER}
+    password: ${AUTH_DB_PASSWORD}
+  jpa:
+    hibernate:
+      # Creates/updates the tables from the entities
+      ddl-auto: update
+    open-in-view: false
+  data:
+    web:
+      pageable:
+        max-page-size: 50
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: PT2H
+    issuer: equb-auth
+  seed:
+    # Creates the demo users (1 super admin, 2 equb admins, 6 members) if they don't exist yet
+    enabled: true
+    password: ${SEED_USER_PASSWORD:}
