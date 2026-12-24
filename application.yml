@@ -14,3 +14,10 @@ management:
 eureka:
   instance:
     prefer-ip-address: true
+
+# JWT: auth-user-service signs tokens with this key; the gateway and equb-service check them with it.
+# Same secret + same issuer everywhere, so a token is checked without calling auth-user-service.
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: equb-auth

@@ -20,9 +20,8 @@ spring:
 
 app:
   jwt:
-    secret: ${JWT_SECRET}
+    # The secret and issuer are shared, in application.yml; only the token's lifetime is set here
     expiration: PT2H
-    issuer: equb-auth
   seed:
     # Creates the demo users (1 super admin, 2 equb admins, 6 members) if they don't exist yet
     enabled: true
