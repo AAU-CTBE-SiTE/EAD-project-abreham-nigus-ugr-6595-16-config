@@ -1,0 +1,6 @@
+# dev: run from the IDE. The database is the equb-db container, published to this machine
+# by docker-compose.debug.yml (port 3308 by default).
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:${EQUB_DB_DEBUG_PORT:3308}/equb_db

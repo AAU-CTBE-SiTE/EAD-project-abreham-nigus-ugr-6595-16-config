@@ -15,6 +15,10 @@ spring:
               uri: lb://auth-user-service
               predicates:
                 - Path=/api/auth/**, /api/users/**
+            - id: equb-service
+              uri: lb://equb-service
+              predicates:
+                - Path=/api/equbs/**, /api/rounds/**, /api/contributions/**
 
 # Only the React frontend may call the API from a browser (CORS is handled here, not in the services)
 app:

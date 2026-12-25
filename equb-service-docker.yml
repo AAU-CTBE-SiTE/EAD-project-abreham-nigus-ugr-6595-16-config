@@ -1,0 +1,5 @@
+# docker: reach the database by its container name inside the Compose network.
+
+spring:
+  datasource:
+    url: jdbc:mysql://equb-db:3306/equb_db

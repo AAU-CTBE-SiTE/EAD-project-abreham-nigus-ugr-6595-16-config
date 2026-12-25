@@ -1,0 +1,37 @@
+# equb-service: equbs, members, rounds, contributions and the automatic draw.
+# Secrets are placeholders, filled from environment variables (.env); never put real values here.
+# The JWT secret and issuer are shared, in application.yml.
+
+server:
+  port: 8082
+
+spring:
+  datasource:
+    username: ${EQUB_DB_USER}
+    password: ${EQUB_DB_PASSWORD}
+  jpa:
+    hibernate:
+      # Creates/updates the tables from the entities
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        # Loads the members of up to 50 equbs in one query (lists), instead of one query per equb
+        default_batch_fetch_size: 50
+  data:
+    web:
+      pageable:
+        max-page-size: 50
+  cloud:
+    # Calls to auth-user-service (OpenFeign): give up quickly instead of making the user wait
+    openfeign:
+      client:
+        config:
+          auth-user-service:
+            connect-timeout: 2000
+            read-timeout: 3000
+    # The circuit breaker runs on the request's own thread; the Feign timeouts above do the timing
+    circuitbreaker:
+      resilience4j:
+        disable-thread-pool: true
+        disable-time-limiter: true
